@@ -119,6 +119,8 @@ jobs:
         env:
           MUSIKE_KEYSTORE_PASSWORD: ${{ secrets.MUSIKE_KEYSTORE_PASSWORD }}
           MUSIKE_KEY_ALIAS: ${{ secrets.MUSIKE_KEY_ALIAS }}
+          # This fork's APK installs next to the official app instead of replacing it.
+          MUSIKE_APP_ID: com.mirconegri.musike
           MUSIKE_KEY_PASSWORD: ${{ secrets.MUSIKE_KEY_PASSWORD }}
       - name: Check downloads
         shell: bash
