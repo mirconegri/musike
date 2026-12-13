@@ -113,8 +113,8 @@ jobs:
             echo "::warning::MUSIKE_KEYSTORE_BASE64 is not set: the APK will be unsigned and won't install."
             exit 0
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/musike-release.jks"
-          echo "MUSIKE_KEYSTORE=$RUNNER_TEMP/musike-release.jks" >> "$GITHUB_ENV"
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/musike-release.p12"
+          echo "MUSIKE_KEYSTORE=$RUNNER_TEMP/musike-release.p12" >> "$GITHUB_ENV"
       - run: pnpm --filter @musike/mobile apk
         env:
           MUSIKE_KEYSTORE_PASSWORD: ${{ secrets.MUSIKE_KEYSTORE_PASSWORD }}
