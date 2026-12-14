@@ -34,7 +34,7 @@ export interface LyricsRequest {
 
 const ENDPOINT = "https://lrclib.net/api";
 /** LRCLIB asks every client to identify itself: https://lrclib.net/docs */
-const USER_AGENT = "Musike/1.6.2 (https://github.com/Ernani1234/musike)";
+const USER_AGENT = "Musike/1.6.3 (https://github.com/Ernani1234/musike)";
 const TIMEOUT_MS = 7000;
 const CACHE_MS = 24 * 60 * 60 * 1000;
 const CACHE_MAX = 400;
