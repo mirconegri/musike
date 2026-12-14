@@ -530,7 +530,9 @@ export const it: Messages = {
         : `mantenute ${n} playlist eliminate su un dispositivo ma modificate su un altro`,
     errors: {
       auth: "GitHub ha rifiutato il token. Controlla che possa leggere e scrivere questa repository.",
-      notFound: "Repository o branch non trovato. Controlla i nomi qui sopra e che l'accesso del token includa questa repository, con Contents in lettura e scrittura.",
+      notFound: "Repository o branch non trovato. Controlla i nomi qui sopra.",
+      repoAccess: "GitHub non vede questa repository con questo token. Nella pagina del token, includi questa repository nel suo accesso, con Contents in lettura e scrittura.",
+      branchMissing: "Quel branch non esiste in questa repository. Controlla il nome del branch qui sopra.",
       conflict: "La libreria è cambiata durante la sincronizzazione. Riprova.",
       rateLimit: "Limite di richieste GitHub raggiunto. Riprova tra qualche minuto.",
       network: "Impossibile raggiungere GitHub. Controlla la connessione e riprova.",
