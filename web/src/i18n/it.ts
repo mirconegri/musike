@@ -494,6 +494,51 @@ export const it: Messages = {
     newer: "Questo backup è stato fatto da un Musike più nuovo. Aggiorna l'app per importarlo.",
   },
 
+  sync: {
+    title: "Sincronizza tra dispositivi",
+    body: "Tieni playlist e preferiti allineati su ogni dispositivo tramite una tua repository GitHub privata. Aggiunte, rimozioni e rinomine viaggiano in entrambe le direzioni; la cronologia resta su ogni dispositivo.",
+    enable: "Sincronizza con GitHub",
+    enableBody: "Sincronizza all'apertura dell'app e pochi secondi dopo ogni modifica",
+    owner: "Utente GitHub",
+    repo: "Repository",
+    branch: "Branch",
+    path: "File",
+    token: "Token di accesso",
+    tokenHelp:
+      "Crea un token fine-grained limitato a questa repository, con permesso di leggere e scrivere i suoi contenuti. Il token resta su questo dispositivo e viene inviato solo a GitHub.",
+    tokenLink: "Crea un token su GitHub",
+    device: "Nome del dispositivo",
+    privateNote: "Tieni la repository privata: il file sincronizzato elenca le canzoni che salvi.",
+    missing: "Compila utente, repository e token per attivare la sincronizzazione.",
+    save: "Salva e sincronizza",
+    syncNow: "Sincronizza ora",
+    syncing: "Sincronizzo…",
+    never: "Mai sincronizzato",
+    lastSync: (date, time) => `Ultima sincronizzazione il ${date} alle ${time}`,
+    upToDate: "Già allineato",
+    synced: (parts) => `Sincronizzato: ${parts.join(", ")}`,
+    playlistsAdded: (n) => count(n, "nuova playlist", "nuove playlist"),
+    playlistsRemoved: (n) => count(n, "playlist rimossa", "playlist rimosse"),
+    playlistsUpdated: (n) => count(n, "playlist aggiornata", "playlist aggiornate"),
+    tracksAdded: (n) => count(n, "brano aggiunto", "brani aggiunti"),
+    tracksRemoved: (n) => count(n, "brano rimosso", "brani rimossi"),
+    favoritesAdded: (n) => count(n, "preferito aggiunto", "preferiti aggiunti"),
+    favoritesRemoved: (n) => count(n, "preferito rimosso", "preferiti rimossi"),
+    conflicts: (n) =>
+      n === 1
+        ? "mantenuta 1 playlist eliminata su un dispositivo ma modificata su un altro"
+        : `mantenute ${n} playlist eliminate su un dispositivo ma modificate su un altro`,
+    errors: {
+      auth: "GitHub ha rifiutato il token. Controlla che possa leggere e scrivere questa repository.",
+      notFound: "Repository o branch non trovato. Controlla i nomi qui sopra e che l'accesso del token includa questa repository, con Contents in lettura e scrittura.",
+      conflict: "La libreria è cambiata durante la sincronizzazione. Riprova.",
+      rateLimit: "Limite di richieste GitHub raggiunto. Riprova tra qualche minuto.",
+      network: "Impossibile raggiungere GitHub. Controlla la connessione e riprova.",
+      invalid: "Il file nella repository non è un file di sincronizzazione Musike.",
+      http: "GitHub ha risposto con un errore. Riprova.",
+    },
+  },
+
   spotify: {
     title: "Importa da Spotify",
     body: 'Porta le tue playlist Spotify: apri Exportify, accedi con Spotify e clicca "Export All". Poi scegli lo zip che salva (o uno dei suoi file CSV). Musike trova ogni canzone su YouTube Music.',
