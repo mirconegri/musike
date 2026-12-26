@@ -35,6 +35,8 @@ jobs:
           { echo "### Windows"; ls release | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
           found=$(ls release/*-Windows.exe 2>/dev/null | wc -l)
           [ "$found" -eq 1 ] || { echo "::error::Expected 1 file(s) matching *-Windows.exe, found $found"; ls -l release; exit 1; }
+          found=$(ls release/*-Windows-arm64.exe 2>/dev/null | wc -l)
+          [ "$found" -eq 1 ] || { echo "::error::Expected 1 file(s) matching *-Windows-arm64.exe, found $found"; ls -l release; exit 1; }
       - uses: actions/upload-artifact@v7
         with:
           name: windows
