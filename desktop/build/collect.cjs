@@ -14,8 +14,9 @@ module.exports = function collect(artifact) {
   // Skip by-products such as blockmaps.
   if (!DOWNLOADS.has(ext) || artifact.file.includes("__uninstaller")) return;
   const system = SYSTEMS[artifact.packager.platform.nodeName];
-  // Windows ships one build; macOS and Linux one per processor.
-  const arch = system === "Windows" || artifact.arch == null ? "" : `-${ARCHS[artifact.arch]}`;
+  // Windows x64 keeps the plain name; the ARM build and other systems carry their processor.
+  const archName = artifact.arch == null ? "" : ARCHS[artifact.arch];
+  const arch = !archName || (system === "Windows" && archName === "x64") ? "" : `-${archName}`;
   const name = `Musike-Setup-${artifact.packager.appInfo.version}-${system}${arch}${ext}`;
   mkdirSync(release, { recursive: true });
   copyFileSync(artifact.file, path.join(release, name));

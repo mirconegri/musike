@@ -42,12 +42,13 @@
         {
           "target": "nsis",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "Musike-Setup-${version}.${ext}"
+      "artifactName": "Musike-Setup-${version}-${arch}.${ext}"
     },
     "mac": {
       "target": [
