@@ -1,3 +1,4 @@
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from "react-router";
 import { AddToPlaylistDialog, ShortcutsDialog } from "./components/Dialogs";
@@ -19,7 +20,8 @@ import { getT } from "./i18n";
 import { capabilities } from "./lib/api";
 import { startSync } from "./lib/sync/sync";
 import { cn } from "./lib/format";
-import { legacyRedirect, NOW_PLAYING_HASH, paths } from "./lib/routes";
+import { spring } from "./lib/motion";
+import { legacyRedirect, NOW_PLAYING_HASH, paths, routeDepth } from "./lib/routes";
 import { usePlayer } from "./player/player";
 import { useLibrary } from "./stores/library";
 import { openSettings, useSystem } from "./stores/system";
@@ -102,6 +104,13 @@ export default function App() {
     if (saved) requestAnimationFrame(() => main.current?.scrollTo({ top: saved }));
   }, [location.pathname]);
 
+  const prevPath = useRef(location.pathname);
+  const depthDelta = routeDepth(location.pathname) - routeDepth(prevPath.current);
+  const direction = depthDelta === 0 ? 0 : Math.sign(depthDelta);
+  useEffect(() => {
+    prevPath.current = location.pathname;
+  }, [location.pathname]);
+
   const sheetOpen = !isMd && location.hash === SHEET_HASH;
   const closeSheet = () => {
     // Pop the history entry the sheet pushed, so Back and the close button behave the same.
@@ -111,6 +120,7 @@ export default function App() {
   };
 
   return (
+    <MotionConfig reducedMotion="user" transition={spring}>
     <div className={cn("grain flex h-dvh flex-col bg-bg md:gap-2 md:p-2", desktop && "md:pt-0")}>
       {desktop && <TitleBar />}
       <div className="flex min-h-0 flex-1 md:gap-2">
@@ -126,7 +136,22 @@ export default function App() {
           {legacy ? (
             <Navigate to={legacy} replace />
           ) : (
-            <Routes>
+            <AnimatePresence initial={false} mode="popLayout" custom={direction}>
+              <motion.div
+                key={location.pathname}
+                custom={direction}
+                variants={{
+                  enter: (d: number) => ({ opacity: 0, x: d * 28 }),
+                  center: { opacity: 1, x: 0 },
+                  leave: (d: number) => ({ opacity: 0, x: d * -20 }),
+                }}
+                initial="enter"
+                animate="center"
+                exit="leave"
+                transition={spring}
+                className="min-h-full"
+              >
+            <Routes location={location}>
               <Route path={paths.home} element={<Home />} />
               <Route path={paths.search} element={<Search />} />
               <Route path={paths.searchList} element={<BatchSearch />} />
@@ -142,9 +167,11 @@ export default function App() {
               <Route path="/playlist/:id" element={<Collection kind="playlist" />} />
               <Route path="*" element={<Home />} />
             </Routes>
+              </motion.div>
+            </AnimatePresence>
           )}
         </main>
-        {panelOpen && hasTrack && <SidePanel />}
+        <AnimatePresence initial={false}>{panelOpen && hasTrack && <SidePanel key="side-panel" />}</AnimatePresence>
       </div>
 
       {isMd ? (
@@ -167,5 +194,6 @@ export default function App() {
       <SleepTimerDialog />
       <Toasts />
     </div>
+    </MotionConfig>
   );
 }
